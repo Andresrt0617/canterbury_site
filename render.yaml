@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: canterbury-flask
+    env: python
+    plan: free
+    buildCommand: |
+      cd admin
+      pip install -r ../requirements.txt
+    startCommand: |
+      cd admin && gunicorn app:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PORT
+        value: 5000
+
+  - type: worker
+    name: whatsapp-bot
+    env: node
+    plan: free
+    buildCommand: |
+      cd whatsapp-bot
+      npm install
+    startCommand: |
+      cd whatsapp-bot && node bot.js
