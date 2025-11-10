@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Admin Bogotá</title></head>
+<body>
+  <h1>Eventos Bogotá</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    <input name="title" placeholder="Título" required>
+    <input name="description" placeholder="Descripción" required>
+    <input type="date" name="date">
+    <input type="file" name="image" accept="image/*">
+    <button type="submit">Agregar</button>
+  </form>
+
+  <hr>
+  {% if events %}
+    <ul>
+      {% for e in events %}
+        <li>
+          <strong>{{ e.title }}</strong> — {{ e.description }}
+          {% if e.image %}<br><img src="{{ url_for('static', filename='uploads/' ~ e.image) }}" width="120">{% endif %}
+          <form action="{{ url_for('eliminar_bogota', event_id=e.id) }}" method="post" style="display:inline">
+            <button type="submit">Eliminar</button>
+          </form>
+          <a href="{{ url_for('editar_bogota', event_id=e.id) }}">Editar</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No hay eventos.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,83 @@
+[
+  {
+    "id": 6,
+    "titulo": "MORIRAS A LOS 20",
+    "descripcion": "País: Sudán.  \r\nAño: 2019  \r\nGénero: Drama. \r\nDuración: 105 minutos. \r\nDir: Amjad Abu Alala.\r\n\r\nDomingo 02 de Noviembre 5:20 pm\r\nDomingo 23 de Noviembre 5:20 pm\r\n\r\nENTRADA GRATUITA.",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_url": "https://www.instagram.com/reel/DQkHwmMiLUA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "imagen": "morirasalos20.jpg"
+  },
+  {
+    "id": 5,
+    "titulo": "PERROS DE NIEBLA",
+    "descripcion": "País: Colombia.  \r\n\r\nAño: 2024  \r\nGénero: Drama. \r\nDuración: 77 minutos. \r\nDir: Andrés Mossos\r\nLunes 3 de Noviembre 5:10 pm\r\nLunes 17 de Noviembre 5:10 pm\r\n\r\nENTRADA GRATUITA",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_url": "https://www.instagram.com/reel/DQlWs9EiIQF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "imagen": "perrosdeniebla.png"
+  },
+  {
+    "id": 4,
+    "titulo": "LA NOCHE DE LOS REYES",
+    "descripcion": "País: Costa de Marfil.  \r\n\r\nAño: 2020  \r\nGénero: Drama. \r\nDuración: 93 minutos. \r\nDir: Iván D Gaona\r\nDomingo 9 de Noviembre 5:10 pm\r\nLunes 24 de Noviembre 7:20 pm\r\n\r\nENTRADA GRATUITA",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_url": "https://www.instagram.com/reel/DQ1HfTIiF_8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "imagen": "lanochedelos.png"
+  },
+  {
+    "id": 8,
+    "titulo": "27 HORAS, UN BAÑO, 35 REHENES",
+    "descripcion": "País: Colombia.  \r\nAño: 2025  \r\nGénero: Drama. \r\nDuración: 78minutos. \r\nDir: TOMÁS CORREDOR.\r\nSabado 8 de Noviembre 5:00 pm \r\nMiercoles 12 de Noviembre 7:30 pm \r\nENTRADA GRATUTA.\r\n",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_url": "https://www.instagram.com/reel/DQpkKZAiE4C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "imagen": "27HORAS.png"
+  },
+  {
+    "id": 7,
+    "titulo": "Al OTRO LADO DEL JARDÍN",
+    "descripcion": "País: Colonbia  \r\nAño: 2024  \r\nGénero: Drama.  \r\nDuración: 118minutos. \r\nDir: Daniel Posada\r\nMartes 4 de Novimbre 7:20 pm\r\nMartes 18 de Novimbre 7:20 pm\r\nMartes 25 de Novimbre 7:20 pm\r\n\r\nENTRADA GRATUTA.",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_url": "https://www.instagram.com/reel/DQnE753CEtw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "imagen": "ALOTROLADO.png"
+  },
+  {
+    "id": 6,
+    "titulo": "UN VIAJE DE SOBRIEDAD",
+    "descripcion": "País: Reino Unido.  \r\nAño: 2024  \r\nGénero: Drama - Sentimental. \r\nDuración: 118 minutos. \r\nDir: Nora Fingscheidt\r\nLunes 3 de Noviembre 7:20 pm\r\nLunes 19 de Noviembre 7:20 pm\r\nMiercoles 3 de Diciembre 7:20 pm\r\n\r\nENTRADA GRATUTA.",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_url": "https://www.instagram.com/reel/DQlaQ85iMOf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "imagen": "unviaje.png"
+  },
+  {
+    "id": 5,
+    "titulo": "AMORES MATERIALISTAS",
+    "descripcion": "País: EE.UU.  \r\nAño: 2025  \r\nGénero: Comedia-Romance.  \r\nDuración: 117minutos. \r\nDir: Celine Song\r\n\r\nDomingo 9 de Noviembre 7:20 pm\r\nDomingo 23 de Noviembre 7:20 pm\r\nMartes 2 de Diciembre 7:20 pm\r\nENTRADA GRATUTA.",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_ur": "https://www.youtube.com/watch?v=8Gg0w81fe5E",
+    "imagen": "amormaterialista.png"
+  },
+  {
+    "id": 5,
+    "titulo": "UN PASO ADELANTE",
+    "descripcion": "País: Francia.  \r\nAño: 2022  \r\nGénero: Drama-Comedia.  \r\nDuración: 117minutos. \r\nDir: Cédric Klapisch\r\n\r\nLunes 10 de Noviembre 7:20 pm\r\nLunes 17 de Noviembre 7:20 pm\r\nLunes 1 de Diciembre 7:20 pm\r\nENTRADA GRATUTA.",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_url": "https://www.instagram.com/reel/DQ3ISW5iPY-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "imagen": "unpasoadelante.png"
+  },
+  {
+    "id": 5,
+    "titulo": "MALENA",
+    "descripcion": "País: Italia.  \r\nAño: 2000  \r\nGénero: Drama-Romance.  \r\nDuración: 100minutos. \r\nDir: Giuseppe Tornatore\r\n\r\nMartes 11 de Noviembre 7:20 pm\r\nMiercoles 26 de Noviembre 7:20 pm\r\nDomingo 7 de Diciembre 7:20 pm\r\nENTRADA GRATUTA.",
+    "funciones": "",
+    "entrada_gratis": "no",
+    "video_ur": "https://www.youtube.com/watch?v=8Gg0w81fe5E",
+    "imagen": "malena.png"
+  }
+]

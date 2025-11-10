@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Películas – {{ city|capitalize }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 24px auto; }
+    form { margin: 12px 0; padding: 12px; border: 1px solid #333; border-radius: 8px; }
+    h1,h2 { margin: 8px 0 12px; }
+    table { width:100%; border-collapse: collapse; margin-top:12px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    img { max-width: 120px; border-radius: 6px; display:block; }
+    .row { display:flex; gap: 12px; align-items:flex-start; }
+    .muted { color:#777; font-size:.9rem; }
+    .actions { display:flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <h1>Películas – {{ city|capitalize }}</h1>
+
+  <h2>Agregar película</h2>
+  <form action="{{ url_for('admin_peliculas', city=city) }}" method="post" enctype="multipart/form-data">
+    <div class="row">
+      <div style="flex:1">
+        <label>Título</label><br>
+        <input type="text" name="titulo" required style="width:100%">
+        <label>Descripción</label><br>
+        <textarea name="descripcion" rows="3" style="width:100%"></textarea>
+        <label>Funciones (texto libre)</label><br>
+        <input type="text" name="funciones" placeholder="Ej: Jue 7:00pm – Dom 6:00pm" style="width:100%">
+      </div>
+      <div style="flex:1">
+        <label>Entrada gratis</label><br>
+        <select name="entrada_gratis">
+          <option value="no">No</option>
+          <option value="si">Sí</option>
+        </select>
+        <label>Video (YouTube u otro – opcional)</label><br>
+        <input type="text" name="video" style="width:100%">
+        <label>Imagen</label><br>
+        <input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp">
+      </div>
+    </div>
+    <button type="submit">Guardar película</button>
+    <div class="muted">Las imágenes se guardan en <code>static/uploads/</code></div>
+  </form>
+
+  <h2>Listado</h2>
+  <table>
+    <thead>
+      <tr><th>Imagen</th><th>Título</th><th>Descripción</th><th>Funciones</th><th>Gratis</th><th>Video</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for p in peliculas %}
+      <tr>
+        <td>
+          {% if p.imagen %}
+          <img src="{{ url_for('static', filename='uploads/' ~ p.imagen) }}" alt="">
+          {% endif %}
+        </td>
+        <td>{{ p.titulo }}</td>
+        <td>{{ p.descripcion }}</td>
+        <td>{{ p.funciones }}</td>
+        <td>{{ p.entrada_gratis }}</td>
+        <td><small>{{ p.video }}</small></td>
+        <td class="actions">
+          <!-- Editar -->
+          <form action="{{ url_for('admin_peliculas_editar', city=city, pid=p.id) }}" method="post" enctype="multipart/form-data">
+            <input type="text"   name="titulo" placeholder="Nuevo título">
+            <input type="text"   name="descripcion" placeholder="Nueva descripción">
+            <input type="text"   name="funciones" placeholder="Nuevas funciones">
+            <select name="entrada_gratis">
+              <option value="">(igual)</option>
+              <option value="no">No</option>
+              <option value="si">Sí</option>
+            </select>
+            <input type="text"   name="video" placeholder="Nuevo video">
+            <input type="file"   name="imagen" accept=".png,.jpg,.jpeg,.webp">
+            <button type="submit">Actualizar</button>
+          </form>
+          <!-- Eliminar -->
+          <form action="{{ url_for('admin_peliculas_eliminar', city=city, pid=p.id) }}" method="post" onsubmit="return confirm('¿Eliminar película?')">
+            <button type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="muted">No hay películas aún.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="muted">Ir a: 
+    <a href="{{ url_for('admin_eventos', city=city) }}">Eventos</a> · 
+    <a href="{{ url_for('admin_menu_list', city=city) }}">Menú</a>
+  </p>
+</body>
+</html>

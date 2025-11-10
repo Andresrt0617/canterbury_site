@@ -1,0 +1,23 @@
+{
+  "Michelads": [
+    { "nombre": "COCTELES", "imagen": "mcocteles.jpeg" }
+  ],
+  "Michelaas": [
+    { "nombre": "LICORES", "imagen": "mlicores.jpeg" }
+  ],
+  "Micheladas": [
+    { "nombre": "LICORES", "imagen": "mlicores2.jpeg" }
+  ],
+  "Miceladas": [
+    { "nombre": "CAFE", "imagen": "mcafe.jpeg" }
+  ],
+  "Micelada": [
+    { "nombre": "COMIDA", "imagen": "mcomidas.jpeg" }
+  ],
+  "Micelda": [
+    { "nombre": "BEBIDAS", "imagen": "mbebidas.jpeg" }
+  ],
+  "Cócteles": [
+    { "nombre": "CON HELADO", "imagen": "mconhelado.jpeg" }
+  ]
+}

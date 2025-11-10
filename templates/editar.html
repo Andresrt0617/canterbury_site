@@ -1,0 +1,8 @@
+<h2>Editar evento</h2>
+<form method="POST" enctype="multipart/form-data">
+  <input type="text" name="title" value="{{ event.title }}" required>
+  <textarea name="description" required>{{ event.description }}</textarea>
+  <input type="text" name="video" value="{{ event.video }}">
+  <input type="file" name="image">
+  <button type="submit">Guardar cambios</button>
+</form>

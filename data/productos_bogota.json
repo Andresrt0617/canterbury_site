@@ -1,0 +1,40 @@
+{
+  "Bebidas frías": [
+    {
+      "nombre": "COCETÉLES ",
+      "imagen": "cocteles1.png"
+    },
+    {
+      "nombre": "COCETÉLES2 ",
+      "imagen": "cocteles2.png"
+    },
+
+    {
+      "nombre": "BEBIDAS ",
+      "imagen": "bebidas.png"
+    },
+    {
+      "nombre": "BEBIDAS DE CAFE",
+      "imagen": "bebidasdecafe.png"
+    }
+  ],
+  "Cócteles": [
+    {
+      "nombre": "CERVEZAS",
+      "imagen": "cervezas.png"
+    },
+    {
+      "nombre": "LICORES",
+      "imagen": "licores.png"
+    },
+    {
+      "nombre": "LICORES",
+      "imagen": "licores2.png"
+    },
+
+    {
+      "nombre": "COMIDAS",
+      "imagen": "comidas.png"
+    }
+  ]
+}

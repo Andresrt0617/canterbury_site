@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Menú – {{ city|capitalize }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1040px; margin: 24px auto; }
+    form { margin: 12px 0; padding: 12px; border: 1px solid #333; border-radius: 8px; }
+    h1,h2 { margin: 8px 0 12px; }
+    table { width:100%; border-collapse: collapse; margin-top:12px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    img { max-width: 120px; border-radius: 6px; display:block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row { display:flex; gap: 12px; align-items:center; flex-wrap: wrap; }
+    .muted { color:#777; font-size:.9rem; }
+    .actions { display:flex; gap: 8px; flex-wrap: wrap; }
+    input, select, textarea { width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>Menú – {{ city|capitalize }}</h1>
+
+  <h2>Agregar producto</h2>
+  <form action="{{ url_for('admin_menu_nuevo', city=city) }}" method="post" enctype="multipart/form-data">
+    <div class="grid">
+      <div>
+        <label>Categoría existente</label>
+        <select name="categoria">
+          <option value="">— Selecciona —</option>
+          {% for c in categorias %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+        <div class="muted">o crea una nueva:</div>
+        <input type="text" name="categoria_nueva" placeholder="Nueva categoría">
+      </div>
+      <div>
+        <label>Nombre</label>
+        <input type="text" name="nombre" required>
+        <label>Precio (opcional)</label>
+        <input type="text" name="precio" placeholder="ej: 16000 o 16k">
+        <label>Descripción (opcional)</label>
+        <textarea name="descripcion" rows="3" placeholder="Ingredientes, notas, etc."></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Imagen (png/jpg/jpeg/webp)</label>
+        <input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp" required>
+      </div>
+      <button type="submit">Guardar</button>
+    </div>
+    <div class="muted">Las imágenes se guardan en <code>static/img/menu</code></div>
+  </form>
+
+  {% for categoria, items in menu.items() %}
+    <h2>{{ categoria }}</h2>
+    <table>
+      <thead>
+        <tr><th>Imagen</th><th>Nombre</th><th>Precio</th><th>Descripción</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><img src="{{ url_for('static', filename='img/menu/' ~ item.imagen) }}" alt=""></td>
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.precio if item.precio is defined }}</td>
+          <td>{{ item.descripcion if item.descripcion is defined }}</td>
+          <td class="actions">
+            <!-- Editar -->
+            <form action="{{ url_for('admin_menu_editar', city=city) }}" method="post" enctype="multipart/form-data">
+              <input type="hidden" name="categoria" value="{{ categoria }}">
+              <input type="hidden" name="idx" value="{{ loop.index0 }}">
+              <input type="text"   name="nombre" placeholder="Nuevo nombre">
+              <input type="text"   name="precio" placeholder="Nuevo precio">
+              <input type="text"   name="descripcion" placeholder="Nueva descripción">
+              <input type="file"   name="imagen" accept=".png,.jpg,.jpeg,.webp">
+              <button type="submit">Actualizar</button>
+            </form>
+            <!-- Eliminar -->
+            <form action="{{ url_for('admin_menu_eliminar', city=city) }}" method="post" onsubmit="return confirm('¿Eliminar producto?')">
+              <input type="hidden" name="categoria" value="{{ categoria }}">
+              <input type="hidden" name="idx" value="{{ loop.index0 }}">
+              <button type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Aún no hay productos en el menú.</p>
+  {% endfor %}
+
+  <p class="muted">Ir a:
+    <a href="{{ url_for('admin_eventos', city=city) }}">Eventos</a> ·
+    <a href="{{ url_for('admin_peliculas', city=city) }}">Películas</a>
+  </p>
+</body>
+</html>

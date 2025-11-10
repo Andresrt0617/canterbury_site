@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canterbury Café Bogotá</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.ico') }}" type="image/x-icon" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* Asegura que los inputs del formulario sean clickeables y encima del slider */
+    #reservas { position: relative; z-index: 50; }
+    #reservas input, #reservas select, #reservas button { position: relative; z-index: 51; pointer-events: auto !important; }
+
+    /* Que el slider no tape el formulario */
+    .swiper, .swiper-container, .mySwiper-eventos, .mySwiper-peliculas, .mySwiper-menu { position: relative; z-index: 1; }
+    .swiper-button-prev, .swiper-button-next, .swiper-pagination { z-index: 52; pointer-events: auto; }
+  </style>
+</head>
+
+<script>
+  setTimeout(() => {
+    const mensaje = document.getElementById('mensaje-reserva');
+    if (mensaje) {
+      mensaje.style.transition = 'opacity 0.5s ease';
+      mensaje.style.opacity = '0';
+      setTimeout(() => mensaje.remove(), 500);
+    }
+  }, 4000); // se oculta después de 4 segundos
+</script>
+
+<body>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="{{ url_for('index') }}#proximamente">Inicio</a></li>
+      <li><a href="#eventos">Rock en vivo</a></li>
+      <li><a href="#peliculas">Cine alternativo</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#reservas">Reservas</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <img src="{{ url_for('static', filename='img/logooficial.png') }}" alt="Logo Canterbury" class="logo-rebote">
+  </header>
+
+  <!-- EVENTOS -->
+  <section id="eventos" class="dark-section">
+    <h2>ROCK EN VIVO – BOGOTÁ</h2>
+    {% if events and events|length %}
+      <div class="swiper mySwiper-eventos">
+        <div class="swiper-wrapper">
+          {% for event in events %}
+            <div class="swiper-slide evento-slide" id="evento-{{ loop.index }}">
+              <div class="evento">
+                {% set href = event.video_url or event.link or event.url %}
+                {% if event.image %}
+                  {% if href %}
+                    <a class="slide-link" href="{{ href }}" target="_blank" rel="noopener">
+                      <img src="{{ url_for('static', filename='uploads/' + event.image) }}" alt="{{ event.title }}">
+                      <p class="ver-video">🎬 Ver video</p>
+                    </a>
+                  {% else %}
+                    <img src="{{ url_for('static', filename='uploads/' + event.image) }}" alt="{{ event.title }}">
+                  {% endif %}
+                {% endif %}
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.description }}</p>
+              </div>
+            </div>
+          {% endfor %}
+          {% if events|length < 3 %}
+            {% for i in range(3 - events|length) %}
+            <div class="swiper-slide evento-slide">
+              <div class="evento">
+                <img src="{{ url_for('static', filename='img/placeholder.jpg') }}" alt="Próximamente">
+                <h3>Próximamente</h3>
+                <p>Agenda en camino…</p>
+              </div>
+            </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        <div class="swiper-button-prev swiper-button-prev-eventos"></div>
+        <div class="swiper-button-next swiper-button-next-eventos"></div>
+        <div class="swiper-pagination swiper-pagination-eventos"></div>
+      </div>
+    {% else %}
+      <p>No hay eventos registrados aún en Bogotá.</p>
+    {% endif %}
+  </section>
+
+  <!-- PELÍCULAS -->
+  <section id="peliculas" class="dark-section">
+    <h2>CINE ALTERNATIVO – BOGOTÁ</h2>
+    {% if peliculas and peliculas|length %}
+      <div class="swiper mySwiper-peliculas">
+        <div class="swiper-wrapper">
+          {% for pelicula in peliculas %}
+            <div class="swiper-slide evento-slide">
+              <div class="evento">
+                {% set href = pelicula.trailer_url or pelicula.video_url or pelicula.link or pelicula.url %}
+                {% if pelicula.imagen %}
+                  {% if href %}
+                    <a class="slide-link" href="{{ href }}" target="_blank" rel="noopener">
+                      <img src="{{ url_for('static', filename='uploads/' + pelicula.imagen) }}" alt="{{ pelicula.titulo }}">
+                    </a>
+                  {% else %}
+                    <img src="{{ url_for('static', filename='uploads/' + pelicula.imagen) }}" alt="{{ pelicula.titulo }}">
+                  {% endif %}
+                {% endif %}
+                <h3>{{ pelicula.titulo }}</h3>
+                <p style="white-space: pre-wrap;">{{ pelicula.descripcion }}</p>
+              </div>
+            </div>
+          {% endfor %}
+          {% if peliculas|length < 3 %}
+            {% for i in range(3 - peliculas|length) %}
+            <div class="swiper-slide evento-slide">
+              <div class="evento">
+                <img src="{{ url_for('static', filename='img/placeholder.jpg') }}" alt="Próximamente">
+                <h3>Próximamente</h3>
+                <p>Programación en camino…</p>
+              </div>
+            </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        <div class="swiper-button-prev swiper-button-prev-peliculas"></div>
+        <div class="swiper-button-next swiper-button-next-peliculas"></div>
+        <div class="swiper-pagination swiper-pagination-peliculas"></div>
+      </div>
+    {% else %}
+      <p>No hay películas registradas aún en Bogotá.</p>
+    {% endif %}
+  </section>
+
+  <!-- MENÚ -->
+  <section id="menu" class="dark-section">
+    <h2>MENÚ – BOGOTÁ</h2>
+    {% if productos_por_categoria and productos_por_categoria|length %}
+      <div class="swiper mySwiper-menu">
+        <div class="swiper-wrapper">
+          {% for categoria, items in productos_por_categoria.items() %}
+            {% for producto in items %}
+            <div class="swiper-slide">
+              <img src="{{ url_for('static', filename='img/menu/' + producto.imagen) }}" class="menu-img" alt="{{ producto.nombre }}">
+              <h3 style="text-align:center; color:#ffe600; margin-top:.5rem;">{{ producto.nombre }}</h3>
+            </div>
+            {% endfor %}
+          {% endfor %}
+        </div>
+        <div class="swiper-button-prev swiper-button-prev-menu"></div>
+        <div class="swiper-button-next swiper-button-next-menu"></div>
+        <div class="swiper-pagination swiper-pagination-menu"></div>
+      </div>
+    {% else %}
+      <p>El menú de Bogotá estará disponible pronto.</p>
+    {% endif %}
+  </section>
+
+  <!-- RESERVAS -->
+  <section id="reservas" class="dark-section">
+    <h2>Reservas – Bogotá</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% set category, message = messages[-1] %}
+        <div id="mensaje-reserva" class="alerta {{ category }}">{{ message }}</div>
+      {% endif %}
+    {% endwith %}
+
+
+    <form action="{{ url_for('reservar_bogota') }}" method="POST">
+      <input type="text" name="nombre" placeholder="¿Cómo te llamas?" required>
+      <input type="tel" name="telefono" placeholder="¿Cuál es tu WhatsApp?" required>
+
+      <!-- Fecha -->
+      <input type="date" name="fecha" id="fecha" required>
+
+      <!-- Hora -->
+      <select name="hora" id="hora" required>
+        <option value="">Selecciona una hora</option>
+      </select>
+
+      <!-- Script inmediato: genera opciones en cuanto existe el <select> -->
+      <script>
+        (function () {
+          const fechaInp = document.getElementById('fecha');
+          const horaSel  = document.getElementById('hora');
+          if (!fechaInp || !horaSel) return;
+
+          // poner hoy como mínimo y valor por defecto
+          const now    = new Date();
+          const today  = new Date(now.getTime() - now.getTimezoneOffset()*60000)
+                           .toISOString().slice(0,10);
+          if (!fechaInp.min)   fechaInp.min = today;
+          if (!fechaInp.value) fechaInp.value = today;
+
+          function sameDay(a, b) {
+            return a.getFullYear()===b.getFullYear() &&
+                   a.getMonth()===b.getMonth() &&
+                   a.getDate()===b.getDate();
+          }
+
+          function parseISO(d){
+            const [y,m,dd] = d.split('-').map(Number);
+            return new Date(y, m-1, dd);
+          }
+
+          function renderHoras() {
+            // limpiar y dejar placeholder
+            horaSel.innerHTML = '<option value="">Selecciona una hora</option>';
+            if (!fechaInp.value) return;
+
+            const selDate = parseISO(fechaInp.value);
+            const todayLocal = new Date();
+
+            const esHoy = sameDay(selDate, todayLocal);
+            const hIni  = esHoy ? 16 : 9;
+            const hFin  = esHoy ? 19 : 21;
+
+            for (let h = hIni; h <= hFin; h++) {
+              for (const m of [0, 30]) {
+                if (h === hFin && m > 0) break;
+                const hh = String(h).padStart(2,'0');
+                const mm = String(m).padStart(2,'0');
+                const v  = `${hh}:${mm}`;
+                const opt = document.createElement('option');
+                opt.value = v;
+                opt.textContent = v;
+                horaSel.appendChild(opt);
+              }
+            }
+          }
+
+          // primera carga y en cada cambio de fecha
+            renderHoras();
+            fechaInp.addEventListener('change', renderHoras);
+
+          // Depuración rápida: descomenta para ver cuántas opciones hay
+          // console.log('Opciones hora:', document.querySelectorAll('#hora option').length);
+        })();
+      </script>
+
+      <input type="number" name="personas" placeholder="¿Cuántas personas?" required min="1">
+      <button type="submit">Reservar</button>
+    </form>
+  </section>
+
+  <section id="galeria" class="dark-section">
+    <h2>Galería</h2>
+    <div class="gallery">
+      <script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script>
+      <iframe src="https://cdn.lightwidget.com/widgets/1ef2c8a9ccd8596dad8c0d4a328ef87f.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
+    </div>
+  </section>
+
+  <section id="nosotros" class="dark-section">
+    <h2>Nosotros</h2>
+    <div class="nosotros-container">
+      <div class="nosotros-imagen">
+        <img src="{{ url_for('static', filename='img/nosotrosf.jpg') }}" alt="Interior del café" />
+      </div>
+      <div class="nosotros-texto">
+        <p class="texto-nosotros">
+          Canterbury Café no es solo un café, es un espacio con alma. Nuestro lugar está inspirado en la ciudad inglesa de Canterbury, cuna de una de las obras más emblemáticas de la literatura: Los Cuentos de Canterbury, de Geoffrey Chaucer. Nos gusta la buena charla, la cuentería, la música, el cine, el teatro y todo lo que nos haga sentir, imaginar y expresarnos. Desde 2001 somos familia, y hemos creado este lugar pensando en quienes buscan algo diferente, un espacio para compartir ideas, vivir experiencias y ser parte de algo con sentido.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="dark-section">
+    <h2>Ubicación</h2>
+    <p style="text-align: center; font-family: Arial, sans-serif;">
+      Estamos en el corazón de la ciudad.<br>
+      <strong>Dirección:</strong> Carrera 71D # 3ASur-37 Plaza de Las Américas, Bogotá, Cundinamarca
+    </p>
+    <div class="mapa-responsive">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.855918941702!2d-74.14001732686312!3d4.619781695354942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9ea51406f395%3A0x10d337c8a722f113!2sCanterbury%20Caf%C3%A9!5e0!3m2!1ses-419!2sco!4v1745901024065!5m2!1ses-419!2sco"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Canterbury Café Bogotá</p>
+  </footer>
+
+  <div class="whatsapp-float">
+    <a href="https://wa.me/573005702417" target="_blank">
+      <img src="{{ url_for('static', filename='img/whatsapp_icon.png') }}" alt="WhatsApp" />
+    </a>
+  </div>
+  <div class="social-floats">
+    <a href="https://www.facebook.com/Canterburycafe" target="_blank">
+      <img src="{{ url_for('static', filename='img/facebook.png') }}" alt="Facebook" />
+    </a>
+    <a href="https://www.instagram.com/cafecanterbury" target="_blank">
+      <img src="{{ url_for('static', filename='img/instagram.png') }}" alt="Instagram" />
+    </a>
+    <a href="https://www.tiktok.com/@Canterburycafe" target="_blank">
+      <img src="{{ url_for('static', filename='img/tiktok.png') }}" alt="TikTok" />
+    </a>
+    <a href="https://www.youtube.com/@canterburycafe675" target="_blank">
+      <img src="{{ url_for('static', filename='img/youtube.png') }}" alt="YouTube" />
+    </a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    (function () {
+      const count = (sel) => document.querySelectorAll(sel + ' .swiper-slide').length;
+      function perViewBreakpoints(n) {
+        return { 0:{slidesPerView:1,spaceBetween:16}, 768:{slidesPerView:Math.min(2,n),spaceBetween:15}, 1024:{slidesPerView:Math.min(3,n),spaceBetween:20} };
+      }
+      (function(){ const s=".mySwiper-eventos", n=count(s); new Swiper(s,{loop:n>1,watchOverflow:!0,spaceBetween:16,navigation:{nextEl:".swiper-button-next-eventos",prevEl:".swiper-button-prev-eventos"},pagination:{el:".swiper-pagination-eventos",clickable:!0},breakpoints:perViewBreakpoints(n)});})();
+      (function(){ const s=".mySwiper-peliculas", n=count(s); new Swiper(s,{loop:n>1,watchOverflow:!0,spaceBetween:16,navigation:{nextEl:".swiper-button-next-peliculas",prevEl:".swiper-button-prev-peliculas"},pagination:{el:".swiper-pagination-peliculas",clickable:!0},breakpoints:perViewBreakpoints(n)});})();
+      (function(){ const s=".mySwiper-menu", n=count(s); new Swiper(s,{loop:n>2,watchOverflow:!0,spaceBetween:20,navigation:{nextEl:".swiper-button-next-menu",prevEl:".swiper-button-prev-menu"},pagination:{el:".swiper-pagination-menu",clickable:!0},breakpoints:{0:{slidesPerView:1,spaceBetween:20},768:{slidesPerView:Math.min(2,n),spaceBetween:15},1024:{slidesPerView:Math.min(3,n),spaceBetween:20}}});})();
+    })();
+  </script>
+
+  <script src="{{ url_for('static', filename='js/peliculasbogota.js') }}?v=1"></script>
+</body>
+</html>

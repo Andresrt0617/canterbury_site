@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Eventos – {{ city|capitalize }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 24px auto; }
+    form { margin: 12px 0; padding: 12px; border: 1px solid #333; border-radius: 8px; }
+    h1,h2 { margin: 8px 0 12px; }
+    table { width:100%; border-collapse: collapse; margin-top:12px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    img { max-width: 120px; border-radius: 6px; display:block; }
+    .row { display:flex; gap: 12px; align-items:center; }
+    .muted { color:#777; font-size:.9rem; }
+    .actions { display:flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <h1>Eventos – {{ city|capitalize }}</h1>
+
+  <h2>Agregar evento</h2>
+  <form action="{{ url_for('admin_eventos', city=city) }}" method="post" enctype="multipart/form-data">
+    <div class="row">
+      <div style="flex:1">
+        <label>Título</label><br>
+        <input type="text" name="title" required style="width:100%">
+        <label>Descripción</label><br>
+        <textarea name="description" rows="3" style="width:100%"></textarea>
+      </div>
+      <div style="flex:1">
+        <label>Fecha (opcional)</label><br>
+        <input type="date" name="date" style="width:100%">
+        <label>Imagen</label><br>
+        <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp">
+      </div>
+    </div>
+    <button type="submit">Guardar evento</button>
+    <div class="muted">Las imágenes se guardan en <code>static/uploads/</code></div>
+  </form>
+
+  <h2>Listado</h2>
+  <table>
+    <thead>
+      <tr><th>Imagen</th><th>Título</th><th>Descripción</th><th>Fecha</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td>
+          {% if e.image %}
+          <img src="{{ url_for('static', filename='uploads/' ~ e.image) }}" alt="">
+          {% endif %}
+        </td>
+        <td>{{ e.title }}</td>
+        <td>{{ e.description }}</td>
+        <td>{{ e.date }}</td>
+        <td class="actions">
+          <!-- Editar -->
+          <form action="{{ url_for('admin_eventos_editar', city=city, event_id=e.id) }}" method="post" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="Nuevo título">
+            <input type="text" name="description" placeholder="Nueva descripción">
+            <input type="date" name="date">
+            <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp">
+            <button type="submit">Actualizar</button>
+          </form>
+          <!-- Eliminar -->
+          <form action="{{ url_for('admin_eventos_eliminar', city=city, event_id=e.id) }}" method="post" onsubmit="return confirm('¿Eliminar evento?')">
+            <button type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="muted">No hay eventos aún.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="muted">Ir a: 
+    <a href="{{ url_for('admin_peliculas', city=city) }}">Películas</a> · 
+    <a href="{{ url_for('admin_menu_list', city=city) }}">Menú</a>
+  </p>
+</body>
+</html>

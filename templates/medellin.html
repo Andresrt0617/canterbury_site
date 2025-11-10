@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canterbury Café Medellín</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.ico') }}" type="image/x-icon" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=11" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<script>
+  setTimeout(() => {
+    const mensaje = document.getElementById('mensaje-reserva');
+    if (mensaje) {
+      mensaje.style.transition = 'opacity 0.5s ease';
+      mensaje.style.opacity = '0';
+      setTimeout(() => mensaje.remove(), 500);
+    }
+  }, 4000); // se oculta después de 4 segundos
+</script>
+
+<body>
+
+  <nav>
+    <ul id="nav-links">
+      <li><a href="{{ url_for('index') }}#proximamente">Inicio</a></li>
+      <li><a href="#eventos">Rock en vivo</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#reservas">Reservas</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <img src="{{ url_for('static', filename='img/logooficial.png') }}" alt="Logo Canterbury" class="logo-rebote">
+  </header>
+
+  <!-- EVENTOS -->
+<section id="eventos" class="dark-section">
+  <h2>ROCK EN VIVO – MEDELLÍN</h2>
+  {% if events and events|length %}
+    <div class="swiper mySwiper-eventos">
+      <div class="swiper-wrapper">
+        {% for event in events %}
+        <div class="swiper-slide evento-slide" id="evento-{{ loop.index }}">
+          <div class="evento">
+            {% set href = event.video_url or event.link or event.url %}
+            {% if event.image %}
+              {% if href %}
+                <a class="slide-link" href="{{ href }}" target="_blank" rel="noopener">
+                  <img src="{{ url_for('static', filename='uploads/' + event.image) }}" alt="{{ event.title }}">
+                  <p class="ver-video">🎬 Ver video</p>
+                </a>
+              {% else %}
+                <img src="{{ url_for('static', filename='uploads/' + event.image) }}" alt="{{ event.title }}">
+              {% endif %}
+            {% endif %}
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="swiper-button-prev swiper-button-prev-eventos"></div>
+      <div class="swiper-button-next swiper-button-next-eventos"></div>
+      <div class="swiper-pagination swiper-pagination-eventos"></div>
+    </div>
+  {% else %}
+    <p>No hay eventos registrados aún en Medellín.</p>
+  {% endif %}
+</section>
+
+
+  
+  <!-- MENÚ -->
+  <section id="menu" class="dark-section">
+    <h2>MENÚ – MEDELLÍN</h2>
+    {% if productos_por_categoria and productos_por_categoria|length %}
+      <div class="swiper mySwiper-menu">
+        <div class="swiper-wrapper">
+          {% for categoria, items in productos_por_categoria.items() %}
+            {% for producto in items %}
+            <div class="swiper-slide">
+              <img src="{{ url_for('static', filename='img/menu/' + producto.imagen) }}" class="menu-img" alt="{{ producto.nombre }}">
+              <h3 style="text-align:center; color:#ffe600; margin-top:.5rem;">{{ producto.nombre }}</h3>
+            </div>
+            {% endfor %}
+          {% endfor %}
+        </div>
+        <div class="swiper-button-prev swiper-button-prev-menu"></div>
+        <div class="swiper-button-next swiper-button-next-menu"></div>
+        <div class="swiper-pagination swiper-pagination-menu"></div>
+      </div>
+    {% else %}
+      <p>El menú de Medellín estará disponible pronto.</p>
+    {% endif %}
+  </section>
+
+  <!-- RESERVAS -->
+<section id="reservas" class="dark-section">
+  <h2>Reservas – Medellín</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% set category, message = messages[-1] %}
+      <div id="mensaje-reserva" class="alerta {{ category }}">{{ message }}</div>
+    {% endif %}
+  {% endwith %}
+
+
+  <form action="{{ url_for('reservar_medellin_post') }}" method="POST">
+    <input type="text" name="nombre" placeholder="¿Cómo te llamas?" required>
+    <input type="tel" name="telefono" placeholder="¿Cuál es tu WhatsApp?" required>
+    <input type="date" name="fecha" required>
+
+    <select name="hora" required>
+      <option value="">Selecciona una hora</option>
+      <option value="16:00">4:00 PM</option>
+      <option value="17:00">5:00 PM</option>
+      <option value="18:00">6:00 PM</option>
+      <option value="19:00">7:00 PM</option>
+      <option value="20:00">8:00 PM</option>
+      <option value="21:00">9:00 PM</option>
+      <option value="22:00">10:00 PM</option>
+    </select>
+
+    <input type="number" name="personas" placeholder="¿Cuántas personas?" required min="1">
+    <button type="submit">Reservar</button>
+  </form>
+</section>
+
+<section id="galeria" class="dark-section">
+    <h2>Galería</h2>
+    <div class="gallery">
+    <!-- LightWidget WIDGET --><script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script><iframe src="https://cdn.lightwidget.com/widgets/1ef2c8a9ccd8596dad8c0d4a328ef87f.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
+  </div>
+ 
+  <section id="ubicacion" class="dark-section">
+    <h2>Ubicación</h2>
+    <p style="text-align: center; font-family: Arial, sans-serif;">
+      Estamos en el corazón de la ciudad.<br>
+      <strong>Dirección:</strong> Torres de Bomboná, Local 103, Calle 47 #42-38, Medellín, Antioquia
+    </p>
+    <div class="mapa-responsive">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29223.747389171003!2d-75.59662225271416!3d6.2291601021178336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4429cb4c851dd9%3A0x66dfdd3464d717af!2sCanterbury%20Caf%C3%A9%20Medell%C3%ADn!5e0!3m2!1ses-419!2sco!4v1762694648803!5m2!1ses-419!2sco"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Canterbury Café Medellín</p>
+  </footer>
+
+  <div class="whatsapp-float">
+    <a href="https://wa.me/573232254653" target="_blank">
+      <img src="{{ url_for('static', filename='img/whatsapp_icon.png') }}" alt="WhatsApp" />
+    </a>
+  </div>
+  <div class="social-floats">
+    <a href="https://www.facebook.com/Canterburycafe" target="_blank">
+      <img src="{{ url_for('static', filename='img/facebook.png') }}" alt="Facebook" />
+    </a>
+    <a href="https://www.instagram.com/canterburycafemedellin/" target="_blank">
+      <img src="{{ url_for('static', filename='img/instagram.png') }}" alt="Instagram" />
+    </a>
+    <a href="https://www.tiktok.com/@Canterburycafe" target="_blank">
+      <img src="{{ url_for('static', filename='img/tiktok.png') }}" alt="TikTok" />
+    </a>
+    <a href="https://www.youtube.com/@canterburycafe675" target="_blank">
+      <img src="{{ url_for('static', filename='img/youtube.png') }}" alt="YouTube" />
+    </a>
+  </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+(function () {
+  const count = (sel) => document.querySelectorAll(sel + ' .swiper-slide').length;
+
+  function perViewBreakpoints(n) {
+    return {
+      0:    { slidesPerView: 1,               spaceBetween: 16 },
+      768:  { slidesPerView: Math.min(2, n),  spaceBetween: 15 },
+      1024: { slidesPerView: Math.min(3, n),  spaceBetween: 20 },
+    };
+  }
+
+  // Eventos
+  (function(){
+    const sel = ".mySwiper-eventos";
+    const n   = count(sel);
+    new Swiper(sel, {
+      loop: n > 1,
+      watchOverflow: true,
+      spaceBetween: 16,
+      navigation: { nextEl: ".swiper-button-next-eventos", prevEl: ".swiper-button-prev-eventos" },
+      pagination: { el: ".swiper-pagination-eventos", clickable: true },
+      breakpoints: perViewBreakpoints(n)
+    });
+  })();
+
+  // Películas
+  (function(){
+    const sel = ".mySwiper-peliculas";
+    const n   = count(sel);
+    new Swiper(sel, {
+      loop: n > 1,
+      watchOverflow: true,
+      spaceBetween: 16,
+      navigation: { nextEl: ".swiper-button-next-peliculas", prevEl: ".swiper-button-prev-peliculas" },
+      pagination: { el: ".swiper-pagination-peliculas", clickable: true },
+      breakpoints: perViewBreakpoints(n)
+    });
+  })();
+
+  // Menú
+  (function(){
+    const sel = ".mySwiper-menu";
+    const n   = count(sel);
+    new Swiper(sel, {
+      loop: n > 2,
+      watchOverflow: true,
+      spaceBetween: 20,
+      navigation: { nextEl: ".swiper-button-next-menu", prevEl: ".swiper-button-prev-menu" },
+      pagination: { el: ".swiper-pagination-menu", clickable: true },
+      breakpoints: {
+        0:    { slidesPerView: 1,              spaceBetween: 20 },
+        768:  { slidesPerView: Math.min(2, n), spaceBetween: 15 },
+        1024: { slidesPerView: Math.min(3, n), spaceBetween: 20 },
+      }
+    });
+  })();
+})();
+</script>
+
+</body>
+</html>

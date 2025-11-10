@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Canterbury Café</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.ico') }}" type="image/x-icon" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=9" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  
+</head>
+<div id="video-modal" class="video-modal">
+  <div class="video-modal-content">
+    <span class="video-modal-close">&times;</span>
+    <iframe id="video-frame" width="100%" height="400" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<style>
+.video-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.video-modal-content {
+  background: #000;
+  padding: 1rem;
+  border-radius: 8px;
+  max-width: 90%;
+  width: 720px;
+  position: relative;
+}
+
+.video-modal-close {
+  position: absolute;
+  top: 5px; right: 10px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+}
+</style>
+
+
+<body>
+
+<nav>
+  <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  <ul id="nav-links">
+    <li><a href="#nosotros" class="btn-12"><span>Nosotros</span></a></li>
+    <li><a href="/bogota" class="btn-12"><span>Bogotá</span></a></li>
+    <li><a href="/medellin" class="btn-12"><span>Medellín</span></a></li>
+  </ul>
+</nav>
+
+
+  <header>
+    <img src="{{ url_for('static', filename='img/logooficial.png') }}" alt="Logo Canterbury" class="logo-rebote">
+    <h1></h1>
+  </header>
+
+
+<!-- SECCIÓN PROXIMAMENTE -->
+<section id="proximamente" class="proximamente-section">
+  <div class="portada-doble">
+   <!-- Bogotá (clicable) -->
+    <div class="portada-item">
+      <a href="{{ url_for('bogota') }}">
+        <img src="{{ url_for('static', filename='img/portada.png') }}" 
+             alt="Canterbury Café Bogotá">
+        <h3 class="titulo-sede"></h3>
+      </a>
+    </div>
+
+    <!-- Foto clicable (Medellín) -->
+    <div class="portada-item">
+      <a href="{{ url_for('medellin') }}">
+        <img src="{{ url_for('static', filename='img/proximamente.png') }}" 
+             alt="Canterbury Café Medellín" 
+             class="foto-proximamente">
+        <h3 class="titulo-sede"></h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+  
+
+  <footer>
+    <p>&copy; 2025 Canterbury Café </p>
+  </footer>
+
+  <div class="whatsapp-float">
+    <a href="https://wa.me/573005702417" target="_blank">
+      <img src="{{ url_for('static', filename='img/whatsapp_icon.png') }}" alt="WhatsApp" />
+    </a>
+  </div>
+  <div class="social-floats">
+    <a href="https://www.facebook.com/Canterburycafe" target="_blank">
+      <img src="{{ url_for('static', filename='img/facebook.png') }}" alt="Facebook" />
+    </a>
+    <a href="https://www.instagram.com/cafecanterbury" target="_blank">
+      <img src="{{ url_for('static', filename='img/instagram.png') }}" alt="Instagram" />
+    </a>
+    <a href="https://www.tiktok.com/@Canterburycafe" target="_blank">
+      <img src="{{ url_for('static', filename='img/tiktok.png') }}" alt="TikTok" />
+    </a>
+    <a href="https://www.youtube.com/@canterburycafe675" target="_blank">
+      <img src="{{ url_for('static', filename='img/youtube.png') }}" alt="YouTube" />
+    </a>
+  </div>
+
+  <!-- Swiper & AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=9"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var swiper = new Swiper(".mySwiper-menu", {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        pagination: {
+          el: ".swiper-pagination-menu",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next-menu",
+          prevEl: ".swiper-button-prev-menu",
+        },
+        breakpoints: {
+          768: {
+            slidesPerView: 2,
+          },
+          1024: {
+            slidesPerView: 3,
+          }
+        }
+      });
+    });
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.menu-img').forEach(img => {
+          img.addEventListener('click', () => {
+            const fullscreenDiv = document.createElement('div');
+            fullscreenDiv.classList.add('img-fullscreen');
+            fullscreenDiv.innerHTML = `
+              <img src="${img.src}" alt="">
+              <div onclick="this.parentElement.remove()">×</div>
+            `;
+            document.body.appendChild(fullscreenDiv);
+          });
+        });
+      });
+      </script>
+
+  <script>
+    // Carrusel de eventos
+    const swiperEventos = new Swiper(".mySwiper-eventos", {
+      loop: true,
+      navigation: {
+        nextEl: ".swiper-button-next-eventos",
+        prevEl: ".swiper-button-prev-eventos",
+      },
+      pagination: {
+        el: ".swiper-pagination-eventos",
+        clickable: true,
+      },
+    });
+  
+    // Carrusel de películas
+    const swiperPeliculas = new Swiper(".mySwiper-peliculas", {
+      loop: true,
+      navigation: {
+        nextEl: ".swiper-button-next-peliculas",
+        prevEl: ".swiper-button-prev-peliculas",
+      },
+      pagination: {
+        el: ".swiper-pagination-peliculas",
+        clickable: true,
+      },
+    });
+  </script>
+  
+</body>
+{% if request.cookies.get('show_update') == 'true' %}
+  <div id="update-banner" style="background: #333; color: white; padding: 1rem; text-align: center;">
+    🎉 ¡Canterbury Café . ha sido actualizado! Descubre las novedades.
+    <button onclick="dismissBanner()" style="margin-left: 1rem; background: #f4b400; border: none; padding: 0.5rem; cursor: pointer;">Cerrar</button>
+  </div>
+{% endif %}
+
+<script>
+  function dismissBanner() {
+    document.getElementById("update-banner").style.display = "none";
+    document.cookie = "show_update=false; path=/;";
+  }
+</script>
+</html>

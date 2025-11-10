@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Administrador de Eventos y Películas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #f2f2f2;
+    }
+    h2 {
+      color: #333;
+    }
+    form {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+    input[type="text"], textarea, input[type="file"] {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 0.7rem 1.5rem;
+      background-color: #2e2b2b;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .evento, .imagen-galeria-admin {
+      background: white;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #2e2b2b;
+      border-radius: 6px;
+      max-width: 600px;
+    }
+    .imagen-galeria-admin img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- GALERÍA -->
+<h2 style="color: #224488;">Subir Foto a la Galería</h2>
+<form method="POST" action="{{ url_for('subir_galeria') }}" enctype="multipart/form-data">
+  <input type="file" name="image" accept="image/*" required><br>
+  <button type="submit">Subir a Galería</button>
+</form>
+
+{% if gallery %}
+  <h2>Galería (con opción de eliminar)</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+    {% for img in gallery %}
+      <div style="border: 1px solid #ccc; padding: 1rem; text-align: center;">
+        <img src="{{ url_for('static', filename='galeria/' + img.filename) }}" style="max-width: 150px;"><br><br>
+        <form method="POST" action="{{ url_for('eliminar_imagen', filename=img.filename) }}" onsubmit="return confirm('¿Eliminar esta imagen?')">
+          <button type="submit" style="background-color: red; color: white; border: none; padding: 0.5rem;">🗑️ Eliminar</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- EVENTOS -->
+<h2>Subir Nuevo Evento</h2>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="mensaje">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% if events|length < 10 %}
+<form method="POST" enctype="multipart/form-data">
+  <input type="text" name="title" placeholder="Título del evento" required>
+  <textarea name="description" placeholder="Descripción" required></textarea>
+  <input type="file" name="image" accept="image/*">
+  <input type="text" name="video" placeholder="Enlace a video (opcional)">
+  <button type="submit">Guardar Evento</button>
+</form>
+{% else %}
+  <p style="color: red;">⚠️ Ya se han subido 4 eventos. Elimina o edita uno para agregar más.</p>
+{% endif %}
+
+<h2>Eventos Actuales</h2>
+{% for event in events %}
+  <div class="evento">
+    {% if event.image %}
+      <img src="{{ url_for('static', filename='uploads/' + event.image) }}" alt="imagen evento" style="max-width: 200px;"><br>
+    {% endif %}
+    
+    <form method="POST" action="{{ url_for('actualizar_evento', id=loop.index0) }}" enctype="multipart/form-data" style="margin-top: 1rem; background: #f9f9f9; padding: 1rem; border-radius: 6px;">
+      <label>Título:</label><br>
+      <input type="text" name="titulo" value="{{ event.title }}" required><br><br>
+
+      <label>Descripción:</label><br>
+      <textarea name="descripcion" required>{{ event.description }}</textarea><br><br>
+
+      <label>Video (opcional):</label><br>
+      <input type="text" name="video" value="{{ event.video or '' }}">
+
+      <label>Nueva Imagen (opcional):</label><br>
+      <input type="file" name="imagen" accept="image/*"><br><br>
+
+      <button type="submit">💾 Guardar Cambios</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('eliminar_evento', id=loop.index0) }}" onsubmit="return confirm('¿Eliminar este evento?')" style="margin-top: 0.5rem;">
+      <button type="submit" style="background-color: red;">🗑️ Eliminar</button>
+    </form>
+  </div>
+{% endfor %}
+
+
+<!-- PELÍCULAS -->
+<h2>Subir Nueva Película</h2>
+{% if peliculas|length < 10 %}
+<form method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="agregar_pelicula" value="1">
+  <input type="text" name="pelicula_titulo" placeholder="Título de la película" required>
+  <textarea name="pelicula_descripcion" placeholder="Descripción" required></textarea>
+  <input type="file" name="pelicula_imagen" accept="image/*" required>
+  <input type="text" name="pelicula_video" placeholder="Enlace a video (opcional)">
+  <button type="submit">Guardar Película</button>
+</form>
+{% else %}
+  <p style="color: red;">⚠️ Ya se han subido 4 películas. Elimina o edita una para agregar más.</p>
+{% endif %}
+
+<h2>Películas Actuales</h2>
+{% for pelicula in peliculas %}
+  <div class="evento">
+    {% if pelicula.imagen %}
+      <img src="{{ url_for('static', filename='uploads/' + pelicula.imagen) }}" alt="imagen película" style="max-width: 200px;"><br>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('actualizar_pelicula', id=pelicula.id) }}" enctype="multipart/form-data" style="margin-top: 1rem; background: #f9f9f9; padding: 1rem; border-radius: 6px;">
+      <label>Título:</label><br>
+      <input type="text" name="titulo" value="{{ pelicula.titulo }}" required><br><br>
+
+      <label>Descripción:</label><br>
+      <textarea name="descripcion" required>{{ pelicula.descripcion }}</textarea><br><br>
+
+      <label>Video (opcional):</label><br>
+      <input type="text" name="video" value="{{ pelicula.video }}"><br><br>
+
+      <label>Nueva Imagen (opcional):</label><br>
+      <input type="file" name="imagen" accept="image/*"><br><br>
+
+      <button type="submit">💾 Guardar Cambios</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('eliminar_pelicula', id=pelicula.id) }}" onsubmit="return confirm('¿Eliminar esta película?')" style="margin-top: 0.5rem;">
+      <button type="submit" style="background-color: red;">🗑️ Eliminar</button>
+    </form>
+  </div>
+{% endfor %}
+
+
+</body>
+</html>
